@@ -151,7 +151,10 @@ ${jobDescription}
 
 
 async function generatePdfFromHtml(htmlContent) {
-  const browser = await pupeteer.launch();
+  const browser = await pupeteer.launch({
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+    headless: true
+  });
   const page = await browser.newPage();
   await page.setContent(htmlContent,{ waitUntil: 'networkidle0' }); 
   const pdfBuffer = await page.pdf({ 
